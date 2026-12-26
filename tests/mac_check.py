@@ -176,9 +176,9 @@ def _():
 # by lozanovvv_
 
 
-@check("voice piper")
+@check("voices")
 def _():
-    cfg = {"voice": "dmitri"}
+    cfg = {"voice": "aidar"}
     m = mouth.Mouth(cfg, lambda v: None, print)
     m.__class__.__init__(m, cfg, lambda v: None, print)
     return [(r, len(x)) for t in ("Готово, письмо открыто.", "The mail is open.")
@@ -203,7 +203,7 @@ def _():
     t = threading.Thread(target=lambda: box.append(r.load()), daemon=True)
     t.start()
     t.join(420)
-    m = mouth.Mouth({"voice": "dmitri"}, lambda v: None, print)
+    m = mouth.Mouth({"voice": "aidar"}, lambda v: None, print)
     rate, audio = next(iter(m._sound("Открой почту и найди письмо от Ильи.")))
     n = int(len(audio) * 16000 / rate)
     # by lozanovvv_
