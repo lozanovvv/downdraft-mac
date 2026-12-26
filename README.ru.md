@@ -10,14 +10,14 @@
 
 <table align="center">
 <tr>
-<td align="center" width="25%"><h3>5</h3>ИИ на выбор<br><sub>Claude, Codex, Gemini, OpenRouter, Ollama</sub></td>
+<td align="center" width="25%"><h3>11</h3>ИИ на выбор<br><sub>Claude, Codex, Gemini, DeepSeek, Grok…</sub></td>
 <td align="center" width="25%"><h3>8</h3>бесплатных нейроголосов<br><sub>4 русских и 4 английских, прямо на Mac</sub></td>
 <td align="center" width="25%"><h3>0</h3>паролей, введённых за вас<br><sub>это всегда делаете вы</sub></td>
-<td align="center" width="25%"><h3>0 ₽</h3>сверх того, что у вас уже есть<br><sub>ваша подписка или бесплатный лимит</sub></td>
+<td align="center" width="25%"><h3>0 ₽</h3>сверх того, что у вас уже есть<br><sub>с подпиской или бесплатным лимитом</sub></td>
 </tr>
 </table>
 
-<p align="center"><img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-ff9f6b?style=flat-square"> <img alt="macOS 13+ Apple silicon | Intel" src="https://img.shields.io/badge/macOS_13+-Apple_silicon_%7C_Intel-3f7391?style=flat-square"> <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3f7391?style=flat-square"> <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-5b6b76?style=flat-square"> <a href="https://github.com/lozanovvv/downdraft-mac/actions"><img alt="tests" src="https://github.com/lozanovvv/downdraft-mac/actions/workflows/test.yml/badge.svg"></a></p>
+<p align="center"><img alt="version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-ff9f6b?style=flat-square"> <img alt="macOS 13+ Apple silicon | Intel" src="https://img.shields.io/badge/macOS_13+-Apple_silicon_%7C_Intel-3f7391?style=flat-square"> <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3f7391?style=flat-square"> <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-5b6b76?style=flat-square"> <a href="https://github.com/lozanovvv/downdraft-mac/actions"><img alt="tests" src="https://github.com/lozanovvv/downdraft-mac/actions/workflows/test.yml/badge.svg"></a></p>
 
 <p align="center"><a href="https://github.com/lozanovvv/downdraft-mac/releases/latest/download/Downdraft-Setup.dmg"><img alt="DOWNLOAD FOR MAC" src="https://img.shields.io/badge/DOWNLOAD_FOR_MAC-ff8a4c?style=for-the-badge&logo=apple&logoColor=white"></a> <a href="https://github.com/lozanovvv/downdraft-win"><img alt="WINDOWS VERSION" src="https://img.shields.io/badge/WINDOWS_VERSION-17222b?style=for-the-badge"></a></p>
 
@@ -34,6 +34,7 @@
 | Скажите | Он сделает |
 |---|---|
 | «Открой Заметки и напиши список покупок» | откроет программу ещё до конца фразы, затем напечатает |
+| «Какая погода в Дубае?» | найдёт, ответит голосом и закроет страницу |
 | «Скажи, когда закончится загрузка» | будет следить за окном, даже если его закрыли |
 | «Покажи, где включить тёмную тему» | обведёт место на экране, но нажимать не станет |
 | «Зажми W на три секунды» | удержит клавишу и отпустит по слову «стоп» |
@@ -48,10 +49,13 @@
 | **Claude** | ваша подписка Claude | входит в подписку |
 | **Codex** | ваш аккаунт ChatGPT | входит в тариф |
 | **Gemini** | ключ из Google AI Studio | бесплатный лимит |
+| **DeepSeek**, **Grok**, **Qwen**, **Kimi**, **GLM**, **Mistral** | ваш ключ этого сервиса | платно, с вашего баланса в нём |
 | **OpenRouter** | ключ, только бесплатные модели | бесплатный лимит |
 | **Ollama** | работает на вашем компьютере | бесплатно, без лимитов |
 
 Ключи лежат в хранилище паролей системы, а не в файлах.
+
+Платные сервисы берут деньги за каждый запрос, поэтому поставьте лимит расходов в их личном кабинете.
 
 ## Голоса
 
@@ -93,6 +97,6 @@
 
 - [Полное руководство](docs/GUIDE.ru.md)
 - Код под лицензией MIT. Движок голоса Piper ставится отдельно, под GPL-3.0. Английские голоса в общественном достоянии. Русский голос Руслан только для некоммерческого использования (CC BY-NC-SA 4.0).
-- Проект не связан с Anthropic, OpenAI, Google, OpenRouter и Ollama.
+- Проект не связан ни с одним из названных сервисов ИИ.
 
 <p align="right"><sub>by lozanovvv_</sub></p>

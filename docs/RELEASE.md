@@ -1,9 +1,10 @@
 ### Download **Downdraft-Setup.dmg** below
 
 - An installer with a choice of language, AI, voice and options
-- Five AIs: Claude, Codex, Gemini, OpenRouter, Ollama. When one runs out of its limit, the next continues the same task
+- Eleven AIs: Claude, Codex, Gemini, DeepSeek, Grok, Qwen, Kimi, GLM, Mistral, OpenRouter, Ollama. When one runs out of its limit, the next continues the same task
 - Interface in English and Russian, 4 English and 4 Russian voices that run on your computer
 - Talk freely or by button, press and hold any key, watch a window, point at things on the screen
+- Pages opened only to find an answer are closed again
 - Updates itself from this page
 
 The file has no Apple signature. After the first start open System Settings, Privacy & Security, and press Open Anyway.
@@ -11,9 +12,10 @@ The file has no Apple signature. After the first start open System Settings, Pri
 ### Скачайте **Downdraft-Setup.dmg** ниже
 
 - Установщик с выбором языка, ИИ, голоса и настроек
-- Пять ИИ: Claude, Codex, Gemini, OpenRouter, Ollama. Когда у одного кончается лимит, следующий продолжает ту же задачу
+- Одиннадцать ИИ: Claude, Codex, Gemini, DeepSeek, Grok, Qwen, Kimi, GLM, Mistral, OpenRouter, Ollama. Когда у одного кончается лимит, следующий продолжает ту же задачу
 - Интерфейс на русском и английском, 4 русских и 4 английских голоса прямо на вашем компьютере
 - Разговор свободно или по кнопке, нажатие и удержание любых клавиш, наблюдение за окном, подсказки на экране
+- Страницы, открытые только ради ответа, закрываются сами
 - Обновляется сам с этой страницы
 
 У файла нет подписи Apple. После первого запуска откройте System Settings, Privacy & Security, и нажмите Open Anyway.
