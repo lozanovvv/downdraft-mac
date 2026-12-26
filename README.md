@@ -1,102 +1,91 @@
-# Downdraft для Mac
+<p align="center"><b>English</b> · <a href="README.ru.md">Русский</a></p>
 
-Голосовой агент для macOS 13 и новее. Лучше всего работает на чипах Apple (M1 и новее). Видит экран, щёлкает, печатает и открывает программы. Думает Claude (подписка Claude), Codex (аккаунт ChatGPT), Gemini, бесплатные модели OpenRouter или локальная Ollama. Когда лимит одного заканчивается, работу продолжает следующий.
+<p align="center"><img src="docs/banner.png" alt="Downdraft" width="100%"></p>
 
-## Установка
+<p align="center">
+<b>An agent that starts working while you are still speaking.</b><br>
+It sees the screen, clicks, types, opens apps and answers aloud. Talk to it freely or hold <kbd>right Option</kbd>.<br>
+Written in Python from scratch. The interface is in Russian, commands work in Russian and English.
+</p>
 
-1. Нажмите зелёную кнопку Code, затем Download ZIP. Распакуйте в постоянную папку, например `~/Downdraft`.
-2. Откройте Terminal, введите `bash ` с пробелом, перетащите в окно файл `install.command` и нажмите Enter. Двойной щелчок macOS заблокирует: у программы нет платной подписи Apple.
-3. Выберите, кто будет думать: Claude или Codex. Остальные ИИ добавляются потом в настройках.
-4. Mac попросит разрешения. System Settings, Privacy & Security: включите **Accessibility**, **Screen Recording** и **Microphone** для Downdraft (в списке может значиться python). Затем запустите `~/Applications/Downdraft.app` ещё раз.
+<table align="center">
+<tr>
+<td align="center" width="25%"><h3>5</h3>AIs to choose from<br><sub>Claude, Codex, Gemini, OpenRouter, Ollama</sub></td>
+<td align="center" width="25%"><h3>4</h3>free neural voices<br><sub>they speak on your Mac</sub></td>
+<td align="center" width="25%"><h3>0</h3>passwords typed for you<br><sub>that part is always yours</sub></td>
+<td align="center" width="25%"><h3>$0</h3>on top of what you already have<br><sub>your subscription or a free tier</sub></td>
+</tr>
+</table>
 
-При первом запуске скачаются модель речи (около 1,6 ГБ) и голос (около 60 МБ).
+<p align="center"><img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-ff9f6b?style=flat-square"> <img alt="macOS 13+ Apple silicon | Intel" src="https://img.shields.io/badge/macOS_13+-Apple_silicon_%7C_Intel-3f7391?style=flat-square"> <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3f7391?style=flat-square"> <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-5b6b76?style=flat-square"> <a href="https://github.com/lozanovvv/downdraft-mac/actions"><img alt="tests" src="https://github.com/lozanovvv/downdraft-mac/actions/workflows/test.yml/badge.svg"></a></p>
 
-## Управление
+<p align="center"><a href="https://github.com/lozanovvv/downdraft-mac/archive/refs/heads/main.zip"><img alt="DOWNLOAD FOR MAC" src="https://img.shields.io/badge/DOWNLOAD_FOR_MAC-ff8a4c?style=for-the-badge&logo=apple&logoColor=white"></a> <a href="https://github.com/lozanovvv/downdraft-win"><img alt="WINDOWS VERSION" src="https://img.shields.io/badge/WINDOWS_VERSION-17222b?style=for-the-badge"></a></p>
 
-| Действие | Как |
+<p align="center"><sub>Made by one person: lozanovvv_</sub></p>
+
+> [!WARNING]
+> **Do not run Downdraft next to games with anti-cheat.** It presses keys and moves the mouse by software, and an anti-cheat may treat that as cheating and ban the account. Quit it from the tray first.
+
+> [!IMPORTANT]
+> **Screenshots go to the AI that is working on your task.** Speech recognition and the voice stay on your computer. The free tier of Gemini uses what it receives to improve Google products. Close anything that must not be seen.
+
+## What it does
+
+| Say | It will |
 |---|---|
-| Вызвать или скрыть | Ctrl+Shift+Space |
-| Микрофон и «Скрыть» | наведите курсор на индикатор вверху экрана |
-| Команда текстом | значок в строке меню, «Напечатать команду…» |
-| Остановить | двойной Esc, кнопка «Стоп» или слово «стоп» |
-| Перехватить | подвигайте мышь: агент остановится, подождёт и сверится с экраном |
-| Ответить на вопрос | «да» / «нет» голосом или кнопкой |
-| Настройки | стрелочка у кружка или значок в строке меню |
+| “Open Notes and write a shopping list” | open the app while you are still talking, then type |
+| “Tell me when the download is done” | watch that window, even when it is covered |
+| “Show me where dark mode is” | circle the place instead of clicking |
+| “Hold W for three seconds” | hold the key and let go on “stop” |
+| “Reply to Ilya that I am late” | write it and ask before sending |
 
-Агент начинает работать, пока вы ещё говорите: открывает программы и окна. Печатает, когда фраза закончена. Текст, оплата, удаление и отправка до конца фразы не выполняются.
+## Several AIs at once
 
-Примеры: «открой Discord», «сделай громче», «найди на YouTube обзор RTX 5060», «покажи, где включить тёмную тему».
+Pick a main one and any number of spares. When a limit runs out, the next AI takes the same task from the same spot and is told what has already been done, so nothing is sent twice. Half an hour later the main one is tried again.
 
-Программа смотрит на экран постоянно: 15 кадров в секунду во время работы, 3 в ожидании, 0 при выключенном микрофоне. Кадры остаются в памяти ПК, ИИ уходят только заметные изменения и только во время задачи. Можно попросить: «следи за загрузкой и скажи, когда закончится».
+| AI | How it connects | Cost |
+|---|---|---|
+| **Claude** | your Claude subscription | included in it |
+| **Codex** | your ChatGPT account | included in it |
+| **Gemini** | a key from Google AI Studio | free tier |
+| **OpenRouter** | a key, free models only | free tier |
+| **Ollama** | runs on your computer | free, no limits |
 
-## Настройки
+Keys are kept in the password store of the system, never in files.
 
-Наведите курсор на кружок и нажмите стрелочку: плашка раскроется вниз. Строка со значением открывает варианты, переключатель срабатывает сразу. Стрелочка вверх сворачивает настройки, «Скрыть» убирает кружок с экрана (вернуть: Ctrl+Shift+Пробел). Те же настройки есть в строке меню.
+## Install
 
-## Модель и размышления
+1. [Download the archive](https://github.com/lozanovvv/downdraft-mac/archive/refs/heads/main.zip) and unpack it to a permanent folder.
+2. Open Terminal, type `bash ` with a space, drag `install.command` into the window and press Enter.
+3. In System Settings, Privacy & Security, allow **Accessibility**, **Screen Recording** and **Microphone** for Downdraft (it may be listed as python).
+4. Start `~/Applications/Downdraft.app` again, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> and speak.
 
-- **Модель:** быстрая, обычная или самая умная. Рядом видно имя: у Claude это Haiku, Sonnet и Opus, у Codex имена приходят от OpenAI.
-- **Как думает:** автоматически, отвечает сразу, недолго думает, думает тщательно. Чем дольше размышление, тем медленнее ответ и больше расход лимита.
+> [!NOTE]
+> A double click on `install.command` is blocked by macOS, because the project has no paid Apple signature. The Mac version is new: if something does not work, open an issue.
 
-## Распознавание речи
+The first run downloads the speech model (about 1.6 GB) and a voice (about 60 MB).
 
-- **Быстрое:** фраза закрывается через 0,45 секунды тишины.
-- **Точное** (по умолчанию): разбирает больше вариантов, сверяет русский и английский, знает имена открытых программ, ждёт 0,6 секунды тишины.
-- **Максимальное:** большая модель Whisper large-v3, один раз скачивается около 3 ГБ, нужен чип Apple.
+## Controls
 
-## Голос ответа
+| | |
+|---|---|
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> | show or hide |
+| <kbd>right Option</kbd> | talk while it is held, in “talk by button” mode |
+| <kbd>Esc</kbd> <kbd>Esc</kbd> | stop at once |
+| move the mouse | take over, the agent waits |
+| arrow next to the circle | settings: AI, model, how long it thinks, voice, microphone |
 
-Агент произносит ответы, вопросы и ошибки. Настройки, «Голос ответа»: Дмитрий, Денис, Руслан, Ирина, голос Mac или «Выключен». Голоса бесплатные, работают на вашем Mac без лимитов, каждый один раз скачивается (около 60 МБ). Английские ответы произносит английский голос Mac.
+## What it will not do
 
-Пока агент говорит, микрофон его не слушает. Прервать речь: щелчок по кружку, двойной Esc или кнопка разговора.
+- Type passwords, card numbers or codes.
+- Pay without asking, even with “allow everything” on.
+- Send, delete, install or grant access without asking, unless you turned “allow everything” on.
+- Press its own buttons.
 
-Движок Piper (лицензия GPL-3.0). Голоса Дмитрий и Денис: CC0. Руслан: CC BY-NC-SA 4.0, только некоммерческое использование. У Ирины лицензия автором не указана.
+## More
 
-## Клавиши
+- [Full guide, in Russian](docs/GUIDE.ru.md)
+- Code is under the MIT licence. The Piper voice engine is installed separately and is GPL-3.0. The voice Ruslan is for non-commercial use only (CC BY-NC-SA 4.0).
+- Not affiliated with Anthropic, OpenAI, Google, OpenRouter or Ollama.
 
-Агент нажимает и удерживает любые клавиши: «нажми Т», «нажми F5», «нажми пробел два раза», «зажми W на три секунды», «открой чат и напиши привет». Простое «нажми Т» срабатывает без обращения к Claude. Без разрешения Accessibility macOS нажатия не пропустит.
-
-## Несколько ИИ
-
-- **Мозг:** основной ИИ. **Запасные ИИ:** любые остальные, цифра показывает очередь.
-- Лимит кончился или ИИ недоступен: следующий продолжает ту же просьбу с того же места и не повторяет сделанное. Claude и Codex снова пробуются через 30 минут, остальные через 2.
-- Claude и Codex входят по вашей подписке. Для второго из них: выберите его в строке «Мозг», нажмите «Войти», затем верните прежний.
-- Gemini и OpenRouter просят ключ. Его вводите вы, он хранится в хранилище паролей системы. У OpenRouter программа берёт только бесплатные модели.
-- **Снимки экрана уходят тому ИИ, который сейчас работает.** Бесплатный Gemini использует такие данные для улучшения продуктов Google.
-- Ollama работает на вашем компьютере без лимитов. Нужна модель, которая видит картинки и умеет вызывать инструменты.
-
-Codex ставится официальным пакетом OpenAI версии 0.180.0 с проверкой контрольной суммы и не трогает другой установленный Codex.
-
-## Говорить по кнопке
-
-Настройки, «Разговор», «Говорить по кнопке». Микрофон включается только нажатием правого Option или кружка на экране:
-
-- **держите** и говорите: отпустили, и команда ушла сразу;
-- **нажмите коротко**: агент выслушает одну фразу и сам выключит микрофон.
-
-Можно выбрать F8, F9 или боковую кнопку мыши. Пока режим включён, другие программы эту кнопку не получают.
-
-## Всё разрешать
-
-Настройки, «Всё разрешать». Агент не спрашивает перед отправкой, удалением, установкой и выдачей доступа. Жёлтое кольцо вокруг кружка напоминает, что режим включён. Оплата подтверждается всегда, пароли и карты агент не вводит.
-
-## Демонстрация экрана
-
-Индикатор, курсор агента и пометки видны в Discord, OBS и на записях. Скрыть их: настройки, «Видно на демонстрации экрана».
-
-## Ограничения
-
-- Оплата, удаление, отправка и установка требуют подтверждения (кроме режима «Всё разрешать», там только оплата). Пароли, карты и коды агент не вводит.
-- Окно ввода пароля macOS недоступно: так устроена система.
-- На новых версиях macOS скрыть индикатор с демонстрации экрана может не получиться.
-- В играх с античитом не запускать: нажатия и управление мышью могут счесть читом.
-- Звук распознаётся на вашем Mac. Снимки экрана во время задачи уходят выбранному ИИ. Закройте то, что показывать нельзя.
-- Задачи расходуют лимит подписки. Вход по подписке рассчитан на личное использование: перед раздачей программы другим сверьтесь с условиями Anthropic и OpenAI.
-
-Панель сама подстраивается под светлую и тёмную тему macOS. Шрифт Onest, лицензия OFL (`downdraft/fonts/OFL.txt`).
-
-Журнал: `~/Library/Application Support/Downdraft/downdraft.log`.
-
-Код под лицензией MIT. Движок голоса Piper ставится отдельно, под GPL-3.0.
-
-by lozanovvv_
+<p align="right"><sub>by lozanovvv_</sub></p>
