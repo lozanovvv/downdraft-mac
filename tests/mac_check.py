@@ -8,7 +8,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 bad = []
-# by lozanovvv_
 
 
 def check(name, hard=True):
@@ -19,7 +18,6 @@ def check(name, hard=True):
             print("FAIL" if hard else "skip", name, "|", repr(e)[:300], flush=True)
             if hard:
                 traceback.print_exc()
-                # by lozanovvv_
                 bad.append(name)
     return run
 
@@ -30,7 +28,6 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 assert win is mac
 qt = QApplication([])
 
-# by lozanovvv_
 
 def pump(s):
     end = time.monotonic() + s
@@ -41,7 +38,6 @@ def pump(s):
 
 @check("permissions")
 def _():
-    # by lozanovvv_
     return "trusted", not mac.guarded(), "screen", bool(mac.Q.CGPreflightScreenCaptureAccess())
 
 
@@ -52,7 +48,6 @@ def _():
     return len(mac._apps), mac.find_app("настройки")
 
 
-# by lozanovvv_
 @check("keys")
 def _():
     for k in ("cmd+shift+4", "ctrl+c", "f8", "num5", "/", "volumeup", "alt+tab"):
@@ -63,7 +58,6 @@ def _():
 def _():
     mac.set_clipboard("проверка")
     assert mac.clipboard_text() == "проверка"
-# by lozanovvv_
 
 
 @check("windows")
@@ -74,7 +68,6 @@ def _():
 
 
 @check("look")
-# by lozanovvv_
 def _():
     eyes.start()
     began = time.monotonic()
@@ -85,7 +78,6 @@ def _():
     assert len(found) > 5 and len(v.elements) > 3, (found[:5], v.text())
     return v.size, v.monitor, v.exe, round(time.monotonic() - began, 2), v.text()[:300]
 
-# by lozanovvv_
 
 @check("capture window")
 def _():
@@ -96,7 +88,6 @@ def _():
 
 
 @check("type into TextEdit")
-# by lozanovvv_
 def _():
     if mac.guarded():
         return "no accessibility here"
@@ -107,7 +98,6 @@ def _():
     for ch in "привет ":
         mac.type_char(ch)
         time.sleep(0.03)
-    # by lozanovvv_
     mac.set_clipboard("из буфера")
     mac.press("cmd+v")
     mac.press("t")
@@ -118,7 +108,6 @@ def _():
     return texts
 
 
-# by lozanovvv_
 @check("mouse")
 def _():
     if mac.guarded():
@@ -129,7 +118,6 @@ def _():
     assert abs(x - 300) < 3 and abs(y - 300) < 3, (x, y)
     return x, y
 
-# by lozanovvv_
 
 @check("whole app")
 def _():
@@ -140,7 +128,6 @@ def _():
     ears.Recognizer.load = lambda self: None
     mouth.Mouth.run = lambda self: None
     ears.Ears.open = lambda self: self.listening.set()
-    # by lozanovvv_
     config.set_autostart = lambda on: None
     a = app.App()
     pump(1)
@@ -151,7 +138,6 @@ def _():
     pump(1)
     assert a.panel.isVisible() and len(a.panel.rows) >= 8
     r = eyes.own["panel"]
-    # by lozanovvv_
     inside = mac.is_own((r[0] + r[2]) / 2, r[1] + 60)
     outside = mac.is_own(r[0] - 200, r[3] + 200)
     assert inside and not outside
@@ -162,7 +148,6 @@ def _():
     a.cfg["talk"] = "button"
     if not mac.guarded() and a.hooks.tap:
         old, mac._post = mac._post, lambda e: mac.Q.CGEventPost(mac.Q.kCGHIDEventTap, e)
-        # by lozanovvv_
         for k in ("ctrl+shift+space",):
             mac.press(k)
         e = mac.Q.CGEventCreateKeyboardEvent(None, 61, True)
@@ -173,7 +158,6 @@ def _():
         mac._post = old
         assert "hotkey" in talks and True in talks, talks
     return "hooks", a.hooks.problem or "ok", talks, "panel", r
-# by lozanovvv_
 
 
 @check("voice piper")
@@ -184,7 +168,6 @@ def _():
     return [(r, len(x)) for t in ("Готово, письмо открыто.", "The mail is open.")
             for r, x in m._sound(t)]
 
-# by lozanovvv_
 
 @check("voice of the system", hard=False)
 def _():
@@ -195,7 +178,6 @@ def _():
 def _():
     import importlib
     import numpy as np
-    # by lozanovvv_
     fresh = importlib.reload(ears)
     cfg = {"whisper": "auto", "hearing": "exact", "language": "auto"}
     r = fresh.Recognizer(cfg, print)
@@ -206,7 +188,6 @@ def _():
     m = mouth.Mouth({"voice": "dmitri"}, lambda v: None, print)
     rate, audio = next(iter(m._sound("Открой почту и найди письмо от Ильи.")))
     n = int(len(audio) * 16000 / rate)
-    # by lozanovvv_
     x = np.interp(np.arange(n) * rate / 16000, np.arange(len(audio)), audio).astype("f4")
     began = time.monotonic()
     return r.name, "gpu", r.gpu, r.text(x), round(time.monotonic() - began, 2)
