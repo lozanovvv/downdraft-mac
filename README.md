@@ -5,7 +5,7 @@
 <p align="center">
 <b>An agent that starts working while you are still speaking.</b><br>
 It sees the screen, clicks, types, opens apps and answers aloud. Talk to it freely or hold <kbd>right Option</kbd>.<br>
-Written in Python from scratch. The interface is in Russian, commands work in Russian and English.
+Written in Python from scratch. Interface and commands in English and Russian.
 </p>
 
 <table align="center">
@@ -19,7 +19,7 @@ Written in Python from scratch. The interface is in Russian, commands work in Ru
 
 <p align="center"><img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-ff9f6b?style=flat-square"> <img alt="macOS 13+ Apple silicon | Intel" src="https://img.shields.io/badge/macOS_13+-Apple_silicon_%7C_Intel-3f7391?style=flat-square"> <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3f7391?style=flat-square"> <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-5b6b76?style=flat-square"> <a href="https://github.com/lozanovvv/downdraft-mac/actions"><img alt="tests" src="https://github.com/lozanovvv/downdraft-mac/actions/workflows/test.yml/badge.svg"></a></p>
 
-<p align="center"><a href="https://github.com/lozanovvv/downdraft-mac/archive/refs/heads/main.zip"><img alt="DOWNLOAD FOR MAC" src="https://img.shields.io/badge/DOWNLOAD_FOR_MAC-ff8a4c?style=for-the-badge&logo=apple&logoColor=white"></a> <a href="https://github.com/lozanovvv/downdraft-win"><img alt="WINDOWS VERSION" src="https://img.shields.io/badge/WINDOWS_VERSION-17222b?style=for-the-badge"></a></p>
+<p align="center"><a href="https://github.com/lozanovvv/downdraft-mac/releases/latest/download/Downdraft-Setup.dmg"><img alt="DOWNLOAD FOR MAC" src="https://img.shields.io/badge/DOWNLOAD_FOR_MAC-ff8a4c?style=for-the-badge&logo=apple&logoColor=white"></a> <a href="https://github.com/lozanovvv/downdraft-win"><img alt="WINDOWS VERSION" src="https://img.shields.io/badge/WINDOWS_VERSION-17222b?style=for-the-badge"></a></p>
 
 <p align="center"><sub>Made by one person: lozanovvv_</sub></p>
 
@@ -55,15 +55,18 @@ Keys are kept in the password store of the system, never in files.
 
 ## Install
 
-1. [Download the archive](https://github.com/lozanovvv/downdraft-mac/archive/refs/heads/main.zip) and unpack it to a permanent folder.
-2. Open Terminal, type `bash ` with a space, drag `install.command` into the window and press Enter.
-3. In System Settings, Privacy & Security, allow **Accessibility**, **Screen Recording** and **Microphone** for Downdraft (it may be listed as python).
-4. Start `~/Applications/Downdraft.app` again, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> and speak.
+<p align="center"><img src="docs/installer.png" alt="Installer" width="100%"></p>
+
+1. [Download Downdraft-Setup.dmg](https://github.com/lozanovvv/downdraft-mac/releases/latest/download/Downdraft-Setup.dmg), open it and start Downdraft Setup.
+2. macOS will block the first start, because the file has no paid Apple signature. Open System Settings, Privacy & Security, and press **Open Anyway**.
+3. Choose the language, the AI, the voice and the options.
+4. Allow **Accessibility**, **Screen Recording** and **Microphone** for Downdraft (it may be listed as python), then start it again.
+5. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> and speak.
 
 > [!NOTE]
-> A double click on `install.command` is blocked by macOS, because the project has no paid Apple signature. The Mac version is new: if something does not work, open an issue.
+> The Mac version is new. If something does not work, open an issue. The installer is built by [GitHub Actions](https://github.com/lozanovvv/downdraft-mac/actions) from this code.
 
-The first run downloads the speech model (about 1.6 GB) and a voice (about 60 MB).
+**Updates install themselves.** Downdraft looks at the releases of this repository, checks the SHA-256 sum, waits until you have not used it for ten minutes and restarts. If the new version does not start, the old one comes back. Switch it off in Settings, More.
 
 ## Controls
 
