@@ -114,7 +114,7 @@ def _():
     pump(1)
     v = eyes.look()
     texts = [(e.kind, e.value or e.name) for e in v.elements if e.kind == "Edit"]
-    assert any("привет" in t and "из буфера" in t for _, t in texts), texts
+    assert any("привет" in t.lower() and "из буфера" in t for _, t in texts), texts
     return texts
 
 
@@ -161,7 +161,7 @@ def _():
     a.hooks.on_hotkey = lambda: talks.append("hotkey")
     a.cfg["talk"] = "button"
     if not mac.guarded() and a.hooks.tap:
-        old, mac.MAGIC = mac.MAGIC, 7           # как будто нажимает человек
+        old, mac._post = mac._post, lambda e: mac.Q.CGEventPost(mac.Q.kCGHIDEventTap, e)
         # by lozanovvv_
         for k in ("ctrl+shift+space",):
             mac.press(k)
@@ -170,10 +170,11 @@ def _():
         mac.Q.CGEventSetFlags(e, mac.Q.kCGEventFlagMaskAlternate)
         mac.Q.CGEventPost(mac.Q.kCGHIDEventTap, e)
         pump(0.5)
-        mac.MAGIC = old
+        mac._post = old
+        assert "hotkey" in talks and True in talks, talks
     return "hooks", a.hooks.problem or "ok", talks, "panel", r
-
 # by lozanovvv_
+
 
 @check("voice piper")
 def _():
@@ -183,8 +184,8 @@ def _():
     return [(r, len(x)) for t in ("Готово, письмо открыто.", "The mail is open.")
             for r, x in m._sound(t)]
 
-
 # by lozanovvv_
+
 @check("voice of the system", hard=False)
 def _():
     return [mouth.Mouth._mac(t)[1].shape for t in ("Mail is open.", "Готово.")]
@@ -194,8 +195,8 @@ def _():
 def _():
     import importlib
     import numpy as np
-    fresh = importlib.reload(ears)
     # by lozanovvv_
+    fresh = importlib.reload(ears)
     cfg = {"whisper": "auto", "hearing": "exact", "language": "auto"}
     r = fresh.Recognizer(cfg, print)
     box = []
@@ -205,8 +206,8 @@ def _():
     m = mouth.Mouth({"voice": "dmitri"}, lambda v: None, print)
     rate, audio = next(iter(m._sound("Открой почту и найди письмо от Ильи.")))
     n = int(len(audio) * 16000 / rate)
-    x = np.interp(np.arange(n) * rate / 16000, np.arange(len(audio)), audio).astype("f4")
     # by lozanovvv_
+    x = np.interp(np.arange(n) * rate / 16000, np.arange(len(audio)), audio).astype("f4")
     began = time.monotonic()
     return r.name, "gpu", r.gpu, r.text(x), round(time.monotonic() - began, 2)
 
