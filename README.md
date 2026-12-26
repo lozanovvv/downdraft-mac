@@ -11,7 +11,7 @@ Written in Python from scratch. Interface and commands in English and Russian.
 <table align="center">
 <tr>
 <td align="center" width="25%"><h3>5</h3>AIs to choose from<br><sub>Claude, Codex, Gemini, OpenRouter, Ollama</sub></td>
-<td align="center" width="25%"><h3>4</h3>free neural voices<br><sub>they speak on your Mac</sub></td>
+<td align="center" width="25%"><h3>8</h3>free neural voices<br><sub>4 English and 4 Russian, on your Mac</sub></td>
 <td align="center" width="25%"><h3>0</h3>passwords typed for you<br><sub>that part is always yours</sub></td>
 <td align="center" width="25%"><h3>$0</h3>on top of what you already have<br><sub>your subscription or a free tier</sub></td>
 </tr>
@@ -53,6 +53,10 @@ Pick a main one and any number of spares. When a limit runs out, the next AI tak
 
 Keys are kept in the password store of the system, never in files.
 
+## Voices
+
+Answers are spoken on your computer, in the language of the answer. Four voices, each with a Russian pair: John, Norman, Bryce and Kristin. Or pick the voice of the system, or switch it off.
+
 ## Install
 
 <p align="center"><img src="docs/installer.png" alt="Installer" width="100%"></p>
@@ -88,7 +92,7 @@ Keys are kept in the password store of the system, never in files.
 ## More
 
 - [Full guide, in Russian](docs/GUIDE.ru.md)
-- Code is under the MIT licence. The Piper voice engine is installed separately and is GPL-3.0. The voice Ruslan is for non-commercial use only (CC BY-NC-SA 4.0).
+- Code is under the MIT licence. The Piper voice engine is installed separately and is GPL-3.0. English voices are in the public domain. The Russian voice paired with Bryce is for non-commercial use only (CC BY-NC-SA 4.0).
 - Not affiliated with Anthropic, OpenAI, Google, OpenRouter or Ollama.
 
 <p align="right"><sub>by lozanovvv_</sub></p>
